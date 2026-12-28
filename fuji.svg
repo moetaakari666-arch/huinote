@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" preserveAspectRatio="xMaxYMid slice">
+<defs>
+<linearGradient id="sky" x2="1" y2=".15"><stop stop-color="#105541"/><stop offset=".55" stop-color="#167561"/><stop offset="1" stop-color="#56b698"/></linearGradient>
+<linearGradient id="fog"><stop stop-color="#105541"/><stop offset=".4" stop-color="#105541" stop-opacity=".88"/><stop offset=".95" stop-color="#105541" stop-opacity="0"/></linearGradient>
+<linearGradient id="peak" x2=".3" y2="1"><stop stop-color="#d5f6d9"/><stop offset="1" stop-color="#449e86"/></linearGradient>
+<path id="bird" d="M0 0q7 -1 10 4q3 -7 12 -8q-8 3 -12 11q-3 -5 -10 -7" fill="#145944"/>
+<path id="tree" d="M0 0l-4 13h2l-5 10h3l-6 11h4l-8 13h28l-8 -13h4l-6 -11h3l-5 -10h2z"/>
+<pattern id="forest" width="34" height="65" patternUnits="userSpaceOnUse"><use href="#tree" x="8" y="18"/><use href="#tree" x="24" y="5"/></pattern>
+</defs>
+<rect width="680" height="300" fill="url(#sky)"/>
+<circle cx="565" cy="91" r="48" fill="#ffdf9c"/>
+<g fill="#fff4cf" opacity=".43"><rect x="560" y="68" width="150" height="3" rx="2"/><rect x="592" y="60" width="49" height="3" rx="2"/><rect x="468" y="115" width="148" height="4" rx="2"/><rect x="330" y="93" width="134" height="3" rx="2"/></g>
+<use href="#bird" x="421" y="64"/><use href="#bird" x="450" y="48"/>
+<path fill="url(#peak)" d="M222 223Q406 162 478 91l14 2 10 -3 15 2Q562 146 680 186V300H222"/>
+<path fill="#e8fff1" d="M399 149Q447 123 478 91l14 2 10 -3 15 2 49 45 -35 -19 13 20 -36 -30 9 25 -17 -23 -10 26 -3 -17 -29 26 14 -25 -38 30 18 -24z"/>
+<path fill="#267e71" d="M240 204L478 91 428 145 460 130 386 190 476 148 412 208Z"/>
+<path fill="#368f7d" d="M0 240 Q269 121 438 189T680 134V300H0"/>
+<path fill="#196955" d="M0 171Q133 126 293 185T512 202T680 166V300H0"/>
+<path fill="#115444" d="M0 225Q150 153 373 228T680 201V300H0"/>
+<g fill="#0b483a" transform="translate(613 133)">
+<path d="M0 -37l3 33 9 9Q25 15 39 10Q35 16 21 19V33L44 40Q42 46 24 48V61L49 69Q43 74 27 76V119H-27V76Q-43 74 -49 69L-24 61V48Q-42 46 -44 40L-21 33V19Q-35 16 -39 10Q-25 15 -12 5L-3 -4Z"/>
+<path stroke="#ffdc94" stroke-width="5" stroke-dasharray="3 6" d="M-15 25H17M-19 54H19M-20 83H23"/>
+</g>
+<g fill="#093f35"><path d="M0 300Q376 285 512 251T680 220V300"/><use href="#tree" x="660" y="180"/><use href="#tree" x="569" y="202"/><use href="#tree" x="548" y="213"/><use href="#tree" x="475" y="232"/></g>
+<rect width="680" height="300" fill="url(#fog)"/>
+</svg>
