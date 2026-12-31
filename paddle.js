@@ -192,7 +192,23 @@ onmessage = async ({ data: img }) => {
     );
     const boxes = regions(map.data, w, h);
     const rows = [];
+    let table,
+      stamp = "";
     for (const [i, b] of boxes.entries()) {
+      if (table) {
+        // On a water form the right-hand information panel is outside
+        // the main table. Ignore instructions and the customer block.
+        const dy = (b.y - table.y) / table.height;
+        if (
+          b.x > table.x + table.width * 0.86 ||
+          (dy > 1.45 && dy < 4.25) ||
+          (dy > 8.7 && dy < 12) ||
+          (dy > 12 &&
+            b.width < table.width * 0.23 &&
+            b.x < table.x + table.width * 0.35)
+        )
+          continue;
+      }
       progress("分区识别 " + (i + 1) + "/" + boxes.length);
       const rw = Math.max(
         32,
@@ -203,6 +219,37 @@ onmessage = async ({ data: img }) => {
       );
       const out = await run(rec, pixels(img, rw, 48, { ...b, sx, sy }), rw, 48);
       const token = decode(out, dict);
+      if (
+        i < 10 &&
+        b.width > w * 0.25 &&
+        /水道料金|下水道使用料/.test(token.text.replace(/\s/g, ""))
+      )
+        table = b;
+      if (
+        table &&
+        token.confidence > 0.86 &&
+        /^['’]?\d{2}[./-]\d{2}[./-]?\d{2}$/.test(token.text.normalize("NFKC"))
+      ) {
+        let red = 0,
+          n = 0;
+        for (
+          let y = Math.floor((b.y - b.height * 0.36) * sy);
+          y < (b.y + b.height * 0.36) * sy;
+          y += 2
+        )
+          for (
+            let x = Math.floor((b.x - b.width * 0.44) * sx);
+            x < (b.x + b.width * 0.44) * sx;
+            x += 2
+          ) {
+            const k = (y * img.width + x) * 4,
+              p = img.data;
+            if (p[k] - p[k + 1] > 16 && p[k + 1] - p[k + 2] < 18) red++;
+            n++;
+          }
+        if (red > n * 0.1)
+          stamp = stamp ? "ambiguous" : token.text.normalize("NFKC");
+      }
       if (token.text && token.confidence >= 0.56) rows.push({ ...b, ...token });
     }
     // Group labels and amounts by their projected baseline, not by reading order alone.
@@ -224,6 +271,7 @@ onmessage = async ({ data: img }) => {
       line.parts.push(b);
     }
     postMessage({
+      stamp,
       text: lines
         .sort((a, b) => a.y - b.y)
         .map((l) =>
