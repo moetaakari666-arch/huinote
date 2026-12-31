@@ -201,8 +201,7 @@ onmessage = async ({ data: img }) => {
         const dy = (b.y - table.y) / table.height;
         if (
           b.x > table.x + table.width * 0.86 ||
-          (dy > 1.45 && dy < 4.25) ||
-          (dy > 8.7 && dy < 12) ||
+          (dy > 1.45 && dy < 3.3) ||
           (dy > 12 &&
             b.width < table.width * 0.23 &&
             b.x < table.x + table.width * 0.35)
