@@ -193,6 +193,7 @@ onmessage = async ({ data: img }) => {
     const boxes = regions(map.data, w, h);
     const rows = [];
     let table,
+      insurance = false,
       stamp = "";
     for (const [i, b] of boxes.entries()) {
       if (table) {
@@ -218,6 +219,8 @@ onmessage = async ({ data: img }) => {
       );
       const out = await run(rec, pixels(img, rw, 48, { ...b, sx, sy }), rw, 48);
       const token = decode(out, dict);
+      if (token.text.replace(/\s/g, "").includes("国民健康保険料"))
+        insurance = true;
       if (
         i < 10 &&
         b.width > w * 0.25 &&
@@ -225,7 +228,7 @@ onmessage = async ({ data: img }) => {
       )
         table = b;
       if (
-        table &&
+        (table || (insurance && b.y > h / 2)) &&
         token.confidence > 0.86 &&
         /^['’]?\d{2}[./-]\d{2}[./-]?\d{2}$/.test(token.text.normalize("NFKC"))
       ) {
